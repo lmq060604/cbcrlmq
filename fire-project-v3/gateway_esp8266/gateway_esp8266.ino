@@ -38,8 +38,8 @@
 #endif
 const char* WIFI_SSID   = "YOUR_WIFI_SSID";
 const char* WIFI_PASS   = "YOUR_WIFI_PASSWORD";
-const char* SERVER_URL  = "https://YOUR_RENDER_SERVICE.onrender.com/api/ingest";
-const char* INGEST_KEY  = "REPLACE_WITH_INGEST_KEY";
+const char* SERVER_URL  = "https://cbcrlmq.onrender.com//api/ingest";
+const char* INGEST_KEY  = "firewatch2026";
 const char* NETWORK_KEY = "FW";                           
 
 #define OFFLINE_AFTER_S 90       // quá số giây này không nhận được tin -> báo mất kết nối (Blynk)
