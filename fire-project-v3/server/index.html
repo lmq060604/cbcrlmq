@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Giám sát cháy rừng</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #fff;
+      --tx: #1b1f24;
+      --mu: #6a737d;
+      --bd: #e1e4e8;
+      --ok: #1a9d55;
+      --wn: #d98a00;
+      --fr: #d1342f
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root {
+        --bg: #14171a;
+        --card: #1d2126;
+        --tx: #e6e8ea;
+        --mu: #8b949e;
+        --bd: #2d333b
+      }
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 15px/1.5 system-ui, sans-serif
+    }
+
+    header {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--bd);
+      background: var(--card)
+    }
+
+    h1 {
+      font-size: 30px;
+      margin: 0
+    }
+
+    #banner {
+      display: none;
+      background: var(--fr);
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      font-weight: 700
+    }
+
+    #sum {
+      color: var(--mu);
+      font-size: 13px
+    }
+
+    main {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+      align-items: start
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 14px;
+      border-left: 5px solid var(--ok)
+    }
+
+    .card.s1 {
+      border-left-color: var(--wn)
+    }
+
+    .card.s2 {
+      border-left-color: var(--fr)
+    }
+
+    .card.off {
+      opacity: .6
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px
+    }
+
+    .name {
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      color: #fff;
+      background: var(--ok)
+    }
+
+    .s1 .badge {
+      background: var(--wn)
+    }
+
+    .s2 .badge {
+      background: var(--fr)
+    }
+
+    .mac {
+      color: var(--mu);
+      font-size: 12px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 10px 0
+    }
+
+    .m {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center
+    }
+
+    .m b {
+      display: block;
+      font-size: 16px
+    }
+
+    .m span {
+      font-size: 11px;
+      color: var(--mu)
+    }
+
+    svg {
+      width: 100%;
+      height: 50px;
+      display: block
+    }
+
+    .mapbox {
+      margin-top: 8px;
+      height: 180px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--mu);
+      font-size: 13px
+    }
+
+    .mapbox iframe {
+      width: 100%;
+      height: 100%;
+      border: 0
+    }
+
+    .ai {
+      margin-top: 10px;
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13.5px
+    }
+
+    .ai h4 {
+      margin: 0 0 4px;
+      font-size: 12px;
+      color: var(--mu);
+      font-weight: 600
+    }
+
+    .aitext {
+      white-space: pre-wrap
+    }
+
+    .chat {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid var(--bd);
+      border-radius: 8px
+    }
+
+    .chat h4 {
+      margin: 0 0 8px;
+      font-size: 13px
+    }
+
+    .chat-log {
+      display: grid;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-bottom: 8px
+    }
+
+    .chat-message {
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--bg);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 13px
+    }
+
+    .chat-message.user {
+      margin-left: 18px
+    }
+
+    .chat-message.ai {
+      margin-right: 18px
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 6px;
+      align-items: flex-end
+    }
+
+    .chat-form textarea {
+      flex: 1;
+      min-width: 0;
+      resize: vertical;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      padding: 7px;
+      background: var(--card);
+      color: var(--tx);
+      font: inherit;
+      font-size: 13px
+    }
+
+    .chat-form button:disabled {
+      opacity: .6;
+      cursor: wait
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    button {
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 12px
+    }
+
+    a {
+      color: #2f81f7;
+      font-size: 12px
+    }
+
+    #empty {
+      grid-column: 1/-1;
+      text-align: center;
+      color: var(--mu);
+      padding: 40px
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Giám sát cháy rừng</h1>
+    <div id="sum">Đang tải...</div>
+  </header>
+  <div id="banner">&#128293; CẢNH BÁO CHÁY RỪNG! Xem node màu đỏ bên dưới</div>
+  <main id="list">
+    <div id="empty">Chưa có node nào. Bật node ESP32 trong vùng phủ sóng gateway, node sẽ tự xuất hiện.</div>
+  </main>
+  <script>
+    const ST = ['BÌNH THƯỜNG', 'BẤT THƯỜNG', 'CHÁY'];
+    const LOC = ['GPS chưa fix (vị trí dự phòng)', 'GPS', 'vị trí cố định'];
+    const list = document.getElementById('list'), empty = document.getElementById('empty');
+    const cards = {};   // mac -> phần tử card (giữ nguyên để bản đồ không bị tải lại mỗi 5 giây)
+    const chatHistory = {};
+
+    const ago = ms => { const s = Math.round((Date.now() - ms) / 1000); return s < 60 ? s + 's trước' : s < 3600 ? Math.round(s / 60) + ' phút trước' : Math.round(s / 3600) + ' giờ trước' };
+
+    function spark(h) {
+      if (!h || h.length < 2) return '';
+      const v = h.map(x => x.t), mn = Math.min(...v), mx = Math.max(...v), r = mx - mn || 1;
+      const p = v.map((y, i) => (i / (v.length - 1) * 200).toFixed(1) + ',' + (46 - (y - mn) / r * 42).toFixed(1)).join(' ');
+      return `<svg viewBox="0 0 200 50" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
+    }
+
+    function make(mac) {
+      const el = document.createElement('div');
+      el.dataset.mac = mac;
+      el.innerHTML = `
+    <div class="top"><span class="name" data-act="rename" title="Bấm để đổi tên"></span><span class="badge"></span></div>
+    <div class="mac sub"></div>
+    <div class="grid">
+      <div class="m"><b class="vt"></b><span>Nhiệt độ</span></div>
+      <div class="m"><b class="vh"></b><span>Độ ẩm</span></div>
+      <div class="m"><b class="vg"></b><span>Khí MQ2</span></div>
+      <div class="m"><b class="vf"></b><span>Lửa</span></div>
+    </div>
+    <div class="spark"></div>
+    <div class="mapbox"></div>
+    <div class="row"><a class="gm" target="_blank" rel="noopener">Chỉ đường (Google Maps)</a><span class="mac hit"></span></div>
+    <div class="ai" hidden><h4></h4><div class="aitext"></div></div>
+    <div class="chat" hidden>
+      <h4>Trò chuyện với AI</h4>
+      <div class="chat-log" role="log" aria-live="polite"></div>
+      <form class="chat-form">
+        <textarea rows="2" maxlength="1500" placeholder="Hỏi về node hoặc cách xử lý..." aria-label="Tin nhắn cho AI" required></textarea>
+        <button type="submit">Gửi</button>
+      </form>
+    </div>
+    <div class="row"><button data-act="ai">Hỏi AI</button><button data-act="chat-toggle">Chat với AI</button><button data-act="del">Xóa node</button></div>`;
+      return el;
+    }
+
+    function addChatMessage(log, role, content) {
+      const message = document.createElement('div');
+      message.className = 'chat-message ' + role;
+      message.textContent = (role === 'user' ? 'Bạn: ' : 'AI: ') + content;
+      log.appendChild(message);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function update(el, n, order) {
+      const d = n.last;
+      el.className = 'card s' + d.status + (n.online ? '' : ' off');
+      el.style.order = order;                       // sắp xếp bằng CSS để không phải di chuyển iframe
+      el.querySelector('.name').textContent = n.name;
+      el.querySelector('.badge').textContent = ST[d.status];
+      el.querySelector('.sub').textContent = n.mac + ' · ' + (n.online ? 'online' : 'offline') + ' · ' + ago(n.lastSeen);
+      el.querySelector('.vt').textContent = d.t.toFixed(1) + '°C';
+      el.querySelector('.vh').textContent = d.h.toFixed(0) + '%';
+      el.querySelector('.vg').textContent = d.gas;
+      el.querySelector('.vf').textContent = d.flame ? 'CÓ' : 'Không';
+      el.querySelector('.spark').innerHTML = spark(n.history);
+      el.querySelector('.hit').textContent = d.hit + '/3 cảm biến vượt ngưỡng · ' + (LOC[d.fix] || '');
+
+      // Bản đồ Google nhúng: chỉ tạo lại khi vị trí đổi (làm tròn 3 số thập phân ≈ 100 m)
+      const has = d.lat && d.lon;
+      const key = has ? d.lat.toFixed(3) + ',' + d.lon.toFixed(3) : '';
+      const box = el.querySelector('.mapbox'), gm = el.querySelector('.gm');
+      if (el.dataset.pos !== key) {
+        el.dataset.pos = key;
+        box.textContent = '';
+        if (has) {
+          const f = document.createElement('iframe');
+          f.src = 'https://www.google.com/maps?q=' + d.lat + ',' + d.lon + '&z=16&output=embed';
+          f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.title = 'Vị trí ' + n.name;
+          box.appendChild(f);
+        } else box.textContent = 'Chưa có tín hiệu GPS';
+      }
+      if (has) gm.href = 'https://www.google.com/maps/dir/?api=1&destination=' + d.lat + ',' + d.lon; else gm.removeAttribute('href');
+      gm.style.display = has ? '' : 'none';
+
+      const ai = el.querySelector('.ai');
+      if (n.advice) { ai.hidden = false; ai.querySelector('h4').textContent = 'ĐỀ XUẤT CỦA AI · ' + ago(n.advice.at); ai.querySelector('.aitext').textContent = n.advice.text }
+      else ai.hidden = true;
+    }
+
+    async function load() {
+      let nodes;
+      try { nodes = await (await fetch('/api/nodes')).json() } catch { document.getElementById('sum').textContent = 'Mất kết nối server'; return }
+      nodes.sort((a, b) => b.last.status - a.last.status || a.name.localeCompare(b.name));
+      document.getElementById('banner').style.display = nodes.some(n => n.online && n.last.status === 2) ? 'block' : 'none';
+      const on = nodes.filter(n => n.online).length, bad = nodes.filter(n => n.last.status > 0).length;
+      document.getElementById('sum').textContent = `${nodes.length} node · ${on} online · ${bad} bất thường`;
+      empty.style.display = nodes.length ? 'none' : '';
+      const seen = new Set();
+      nodes.forEach((n, i) => {
+        seen.add(n.mac);
+        if (!cards[n.mac]) { cards[n.mac] = make(n.mac); list.appendChild(cards[n.mac]) }
+        update(cards[n.mac], n, i);
+      });
+      for (const mac in cards) if (!seen.has(mac)) { cards[mac].remove(); delete cards[mac] }
+    }
+
+    list.addEventListener('click', async e => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const card = b.closest('.card'), mac = card.dataset.mac, act = b.dataset.act;
+      if (act === 'chat-toggle') {
+        const chat = card.querySelector('.chat');
+        chat.hidden = !chat.hidden;
+        if (!chat.hidden) chat.querySelector('textarea').focus();
+        return;
+      }
+      if (act === 'ai') {
+        b.textContent = 'Đang hỏi...'; b.disabled = true;
+        try {
+          const response = await fetch('/api/advice?mac=' + encodeURIComponent(mac), {
+            method: 'POST',
+            signal: AbortSignal.timeout(50000)
+          });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          const advice = await response.json();
+          if (advice.text && /^(Lỗi AI|Chưa cấu hình|Không gọi được|AI bị timeout|Google từ chối|Nhà cung cấp)/.test(advice.text)) alert(advice.text);
+        } catch (error) {
+          alert(error.name === 'TimeoutError'
+            ? 'Yêu cầu AI quá thời gian chờ. Hãy kiểm tra server và kết nối mạng.'
+            : 'Không thể hỏi AI: ' + error.message);
+        } finally {
+          b.textContent = 'Hỏi AI'; b.disabled = false;
+          load();
+        }
+        return;
+      }
+      if (act === 'rename') { const name = prompt('Tên node:', b.textContent); if (!name) return; await fetch('/api/rename', { method: 'POST', body: JSON.stringify({ mac, name }) }) }
+      if (act === 'del') { if (!confirm('Xóa node này? (nếu còn phát sóng sẽ tự xuất hiện lại)')) return; await fetch('/api/delete', { method: 'POST', body: JSON.stringify({ mac }) }) }
+      load();
+    });
+
+    list.addEventListener('submit', async e => {
+      const form = e.target.closest('.chat-form');
+      if (!form) return;
+      e.preventDefault();
+      const card = form.closest('.card'), mac = card.dataset.mac;
+      const input = form.querySelector('textarea'), send = form.querySelector('button');
+      const question = input.value.trim();
+      if (!question) return;
+      const history = chatHistory[mac] || [];
+      const messages = [...history.slice(-10), { role: 'user', content: question }];
+      const log = card.querySelector('.chat-log');
+      addChatMessage(log, 'user', question);
+      input.value = '';
+      input.disabled = true;
+      send.disabled = true;
+      send.textContent = 'Đang gửi...';
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ mac, messages }),
+          signal: AbortSignal.timeout(50000)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'HTTP ' + response.status);
+        chatHistory[mac] = [...messages, { role: 'assistant', content: result.reply }].slice(-10);
+        addChatMessage(log, 'assistant', result.reply);
+      } catch (error) {
+        addChatMessage(log, 'assistant', error.name === 'TimeoutError'
+          ? 'Yêu cầu quá thời gian chờ. Hãy kiểm tra server và kết nối mạng.'
+          : 'Không gửi được: ' + error.message);
+      } finally {
+        input.disabled = false;
+        send.disabled = false;
+        send.textContent = 'Gửi';
+        input.focus();
+      }
+    });
+
+    load(); setInterval(load, 5000);
+  </script>
+</body>
+
+</html>

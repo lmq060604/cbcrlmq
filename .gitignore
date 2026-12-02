@@ -1,0 +1,12 @@
+node_modules/
+data.json
+server/data.json
+fire-project-v3/server/data.json
+*.zip
+.env
+.env.*
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
