@@ -25,7 +25,7 @@
 // Phải đặt TRƯỚC các dòng #include. Lấy trên blynk.cloud
 #define BLYNK_TEMPLATE_ID   "TMPL66IvqZyWq"
 #define BLYNK_TEMPLATE_NAME "Forest Fire"
-#define BLYNK_AUTH_TOKEN    "YOUR_BLYNK_AUTH_TOKEN"
+#define BLYNK_AUTH_TOKEN    "U28uHXk6Cx9wt_bHDZpVSRe_jQDAmwRY"
 #endif
 
 #include <SPI.h>
@@ -36,8 +36,8 @@
 #if USE_BLYNK
 #include <BlynkSimpleEsp8266.h>
 #endif
-const char* WIFI_SSID   = "YOUR_WIFI_SSID";
-const char* WIFI_PASS   = "YOUR_WIFI_PASSWORD";
+const char* WIFI_SSID   = "TIEM NHA ONG";                              
+const char* WIFI_PASS   = "07phamthidao";
 const char* SERVER_URL  = "https://cbcrlmq.onrender.com//api/ingest";
 const char* INGEST_KEY  = "firewatch2026";
 const char* NETWORK_KEY = "FW";                           
